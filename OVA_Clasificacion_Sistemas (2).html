@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OVA – Clasificación y Características de los Sistemas | TGS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --accent: #00d4aa;
+    --accent2: #ff6b35;
+    --accent3: #a78bfa;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --border: rgba(255,255,255,0.07);
+    --radius: 16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+
+  /* ── NAV ── */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,30,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent)}
+  .nav-links{display:flex;gap:1.5rem;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:.2s}
+  .nav-links a:hover{color:var(--accent)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .hamburger span{width:24px;height:2px;background:var(--text)}
+
+  /* ── HERO ── */
+  #hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 2rem 4rem;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,170,.12) 0%, transparent 70%),radial-gradient(ellipse 60% 40% at 80% 80%, rgba(167,139,250,.1) 0%, transparent 60%)}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px}
+  .hero-content{position:relative;z-index:1;max-width:800px}
+  .hero-tag{display:inline-block;background:rgba(0,212,170,.12);border:1px solid rgba(0,212,170,.3);color:var(--accent);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.35rem 1rem;border-radius:100px;margin-bottom:2rem}
+  .hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,6vw,4.5rem);font-weight:800;line-height:1.1;margin-bottom:1.5rem}
+  .hero-title span{color:var(--accent)}
+  .hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin:0 auto 3rem}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--accent);color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;padding:.75rem 2rem;border-radius:100px;text-decoration:none;transition:.2s}
+  .btn-primary:hover{opacity:.85;transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);font-size:.9rem;padding:.75rem 2rem;border-radius:100px;text-decoration:none;transition:.2s}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .scroll-hint{margin-top:4rem;color:var(--muted);font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+  .scroll-hint::after{content:'';width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent);display:block}
+
+  /* ── SECTIONS SHARED ── */
+  section{padding:6rem 2rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-tag{font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+  .section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:1rem}
+  .section-desc{color:var(--muted);max-width:600px;margin-bottom:3rem}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;transition:.3s}
+  .card:hover{border-color:rgba(0,212,170,.35);transform:translateY(-4px)}
+
+  /* ── CONTEXTUALIZACIÓN ── */
+  #contexto{background:var(--surface)}
+  .context-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .context-stat{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;text-align:center}
+  .context-stat .num{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;color:var(--accent);line-height:1}
+  .context-stat p{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+  .context-text p{margin-bottom:1rem;color:var(--muted)}
+  .highlight-box{background:linear-gradient(135deg,rgba(0,212,170,.08),rgba(167,139,250,.08));border:1px solid rgba(0,212,170,.2);border-radius:var(--radius);padding:1.5rem;margin-top:1.5rem}
+  .highlight-box p{color:var(--text);font-style:italic}
+
+  /* ── CONCEPTOS ── */
+  #conceptos .concept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+  .concept-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;transition:.3s;cursor:pointer}
+  .concept-card:hover{border-color:var(--accent2);transform:translateY(-4px)}
+  .concept-icon{font-size:2.2rem;margin-bottom:1rem}
+  .concept-card h3{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem}
+  .concept-card p{color:var(--muted);font-size:.9rem}
+
+  /* ── CLASIFICACIÓN ── */
+  #clasificacion{background:var(--surface)}
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+  .tab{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:.85rem;padding:.5rem 1.2rem;border-radius:100px;cursor:pointer;transition:.2s;font-family:'Syne',sans-serif;font-weight:600}
+  .tab.active,.tab:hover{background:var(--accent);color:#000;border-color:var(--accent)}
+  .tab-content{display:none;animation:fadeIn .3s}
+  .tab-content.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .class-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+  .class-item{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+  .class-item .badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .7rem;border-radius:100px;margin-bottom:.75rem}
+  .badge-green{background:rgba(0,212,170,.15);color:var(--accent)}
+  .badge-orange{background:rgba(255,107,53,.15);color:var(--accent2)}
+  .badge-purple{background:rgba(167,139,250,.15);color:var(--accent3)}
+  .class-item h4{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.4rem}
+  .class-item p{color:var(--muted);font-size:.875rem}
+  .class-item .example{margin-top:.75rem;font-size:.8rem;color:var(--accent);font-style:italic}
+
+  /* ── CARACTERÍSTICAS ── */
+  #caracteristicas .char-list{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .char-item{display:flex;gap:1rem;align-items:flex-start}
+  .char-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:.5rem;flex-shrink:0}
+  .char-item h4{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.25rem}
+  .char-item p{color:var(--muted);font-size:.9rem}
+  .char-visual{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;text-align:center;margin-top:3rem;overflow:hidden}
+  .sys-diagram{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+  .sys-box{background:var(--surface2);border:2px solid var(--border);border-radius:12px;padding:1rem 1.5rem;text-align:center;min-width:120px}
+  .sys-box.entrada{border-color:var(--accent3)}
+  .sys-box.proceso{border-color:var(--accent);background:rgba(0,212,170,.08)}
+  .sys-box.salida{border-color:var(--accent2)}
+  .sys-box span{display:block;font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem}
+  .sys-box small{color:var(--muted);font-size:.75rem}
+  .arrow{font-size:1.5rem;color:var(--muted)}
+  .feedback-arc{text-align:center;color:var(--accent3);font-size:.8rem;margin-top:1rem;letter-spacing:.05em}
+
+  /* ── EJEMPLOS ── */
+  #ejemplos .example-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+  .example-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.3s}
+  .example-card:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.35)}
+  .ex-header{padding:1.5rem;font-size:2rem}
+  .ex-body{padding:1rem 1.5rem 1.5rem}
+  .ex-body h4{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem}
+  .ex-body p{color:var(--muted);font-size:.875rem;margin-bottom:.75rem}
+  .ex-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+  .ex-tag{font-size:.7rem;background:var(--surface2);border:1px solid var(--border);padding:.2rem .6rem;border-radius:100px;color:var(--muted)}
+  .ex-header.green{background:linear-gradient(135deg,rgba(0,212,170,.15),rgba(0,212,170,.05))}
+  .ex-header.orange{background:linear-gradient(135deg,rgba(255,107,53,.15),rgba(255,107,53,.05))}
+  .ex-header.purple{background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(167,139,250,.05))}
+
+  /* ── EJERCICIOS ── */
+  #ejercicios{background:var(--surface)}
+  .exercise-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .exercise-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+  .exercise-card h3{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1rem}
+  .match-row{display:flex;gap:1rem;margin-bottom:.75rem;align-items:center}
+  .match-left,.match-right{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.5rem 1rem;font-size:.875rem;flex:1;text-align:center}
+  .match-left{border-color:var(--accent3);color:var(--accent3)}
+  .match-connector{color:var(--muted);font-size:1.2rem}
+  .ex-btn{background:var(--accent);color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;border:none;padding:.6rem 1.5rem;border-radius:100px;cursor:pointer;margin-top:1rem;transition:.2s}
+  .ex-btn:hover{opacity:.85}
+  .ex-feedback{margin-top:1rem;padding:1rem;border-radius:10px;font-size:.875rem;display:none}
+  .ex-feedback.correct{background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.3);color:var(--accent)}
+  .ex-feedback.incorrect{background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);color:var(--accent2)}
+  .classify-item{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;margin-bottom:.75rem;display:flex;justify-content:space-between;align-items:center}
+  .classify-item select{background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:.8rem;padding:.35rem .75rem;border-radius:8px}
+
+  /* ── JUEGOS ── */
+  #juegos .games-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+
+  /* JUEGO 1 – Drag & Drop */
+  .drag-game{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+  .drag-game h3{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem}
+  .drag-game p{color:var(--muted);font-size:.875rem;margin-bottom:1.5rem}
+  .drag-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;min-height:44px}
+  .drag-chip{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:.4rem .9rem;font-size:.82rem;cursor:grab;user-select:none;transition:.2s}
+  .drag-chip:hover{border-color:var(--accent);color:var(--accent)}
+  .drag-chip.dragging{opacity:.4}
+  .drop-zone{border:2px dashed var(--border);border-radius:12px;padding:1rem;min-height:80px;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-start}
+  .drop-zone.over{border-color:var(--accent);background:rgba(0,212,170,.04)}
+  .drop-zone h4{font-family:'Syne',sans-serif;font-size:.8rem;color:var(--muted);width:100%;margin-bottom:.25rem}
+  .drag-result{margin-top:1rem;font-size:.875rem;display:none;padding:.75rem 1rem;border-radius:10px}
+  .drag-result.show{display:block}
+  .drag-result.ok{background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.3);color:var(--accent)}
+  .drag-result.err{background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);color:var(--accent2)}
+
+  /* JUEGO 2 – Memory */
+  .memory-game{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem}
+  .memory-game h3{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem}
+  .memory-game p{color:var(--muted);font-size:.875rem;margin-bottom:1.5rem}
+  .memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem}
+  .mem-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.75rem;text-align:center;padding:.25rem;transition:.3s;position:relative;overflow:hidden;user-select:none}
+  .mem-card .mem-front,.mem-card .mem-back{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:.25rem;font-size:.72rem;line-height:1.2;backface-visibility:hidden;transition:transform .4s}
+  .mem-card .mem-front{background:var(--surface2);transform:rotateY(0)}
+  .mem-card .mem-back{background:var(--bg);transform:rotateY(180deg);color:var(--accent)}
+  .mem-card.flipped .mem-front{transform:rotateY(180deg)}
+  .mem-card.flipped .mem-back{transform:rotateY(0)}
+  .mem-card.matched{border-color:var(--accent);background:rgba(0,212,170,.08)}
+  .mem-card.matched .mem-back{color:var(--accent)}
+  .mem-status{font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+  #memRestart{background:transparent;border:1px solid var(--border);color:var(--muted);font-size:.8rem;padding:.4rem 1rem;border-radius:100px;cursor:pointer}
+  #memRestart:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* JUEGO 3 – Quiz rápido */
+  .quiz-mini{background:var(--surface);border:1px solid var(--border);grid-column:1/-1;border-radius:var(--radius);padding:2rem}
+  .quiz-mini h3{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:.5rem}
+  .quiz-mini p{color:var(--muted);font-size:.875rem;margin-bottom:1.5rem}
+
+  /* ── VIDEOS ── */
+  #videos{background:var(--surface)}
+  .videos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .video-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+  .video-thumb{position:relative;width:100%;height:0;padding-bottom:56.25%;background:var(--surface2);display:block;overflow:hidden;text-decoration:none}
+  .video-thumb img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:.3s}
+  .video-thumb:hover img{transform:scale(1.04);opacity:.85}
+  .yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));transition:.2s;pointer-events:none}
+  .video-thumb:hover .yt-play{transform:translate(-50%,-50%) scale(1.12)}
+  .video-info{padding:1rem 1.2rem}
+  .video-info h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.25rem}
+  .video-info p{color:var(--muted);font-size:.8rem}
+
+  /* ── EVALUACIÓN ── */
+  #evaluacion .quiz-wrap{max-width:700px;margin:0 auto}
+  .q-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1.5rem}
+  .q-num{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
+  .q-text{font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;margin-bottom:1.2rem}
+  .q-opts{display:flex;flex-direction:column;gap:.6rem}
+  .q-opt{display:flex;align-items:center;gap:.75rem;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;cursor:pointer;transition:.2s}
+  .q-opt:hover{border-color:var(--accent);background:rgba(0,212,170,.05)}
+  .q-opt.selected{border-color:var(--accent3);background:rgba(167,139,250,.08)}
+  .q-opt.correct{border-color:var(--accent)!important;background:rgba(0,212,170,.12)!important}
+  .q-opt.wrong{border-color:var(--accent2)!important;background:rgba(255,107,53,.08)!important}
+  .q-opt input{accent-color:var(--accent3)}
+  .quiz-submit{background:var(--accent);color:#000;font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;border:none;padding:.9rem 3rem;border-radius:100px;cursor:pointer;transition:.2s;display:block;margin:0 auto}
+  .quiz-submit:hover{opacity:.85}
+  .quiz-result{display:none;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:3rem 2rem;margin-top:2rem}
+  .quiz-result.show{display:block}
+  .result-score{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:var(--accent);line-height:1}
+  .result-msg{color:var(--muted);margin-top:.5rem}
+
+  /* ── CRÉDITOS ── */
+  #creditos{background:var(--surface);border-top:1px solid var(--border)}
+  .cred-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem}
+  .cred-logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent);margin-bottom:1rem}
+  .cred-desc{color:var(--muted);font-size:.875rem;line-height:1.7}
+  .cred-col h5{font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1rem;font-size:.9rem;color:var(--text)}
+  .ref-item{margin-bottom:.75rem;font-size:.8rem;color:var(--muted);line-height:1.5}
+  .ref-item strong{color:var(--text);display:block}
+  .footer-bottom{border-top:1px solid var(--border);margin-top:3rem;padding-top:1.5rem;text-align:center;color:var(--muted);font-size:.8rem}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:768px){
+    .nav-links{display:none;position:fixed;inset:60px 0 0 0;background:var(--bg);flex-direction:column;padding:2rem;gap:1.5rem}
+    .nav-links.open{display:flex}
+    .hamburger{display:flex}
+    .context-grid,.exercise-wrap,.games-grid,.videos-grid,.example-grid{grid-template-columns:1fr}
+    .char-list{grid-template-columns:1fr}
+    .cred-grid{grid-template-columns:1fr}
+    .quiz-mini{grid-column:auto}
+    #evaluacion .quiz-wrap{padding:0}
+  }
+  @media(max-width:480px){
+    section{padding:4rem 1.25rem}
+    .hero-title{font-size:2rem}
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:200;transition:width .1s}
+
+  /* ── FADE-IN ANIMATION ── */
+  .fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+  .fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">TGS · OVA</span>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#conceptos">Conceptos</a></li>
+      <li><a href="#clasificacion">Clasificación</a></li>
+      <li><a href="#caracteristicas">Características</a></li>
+      <li><a href="#ejemplos">Ejemplos</a></li>
+      <li><a href="#juegos">Juegos</a></li>
+      <li><a href="#evaluacion">Evaluación</a></li>
+      <li><a href="#creditos">Créditos</a></li>
+    </ul>
+    <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Teoría General de Sistemas · Proyecto N° 2</div>
+    <h1 class="hero-title">Clasificación y <span>Características</span> de los Sistemas</h1>
+    <p class="hero-sub">Explora, aprende e interactúa con los fundamentos de la Teoría General de Sistemas a través de esta OVA diseñada para ti.</p>
+    <div class="hero-btns">
+      <a href="#contexto" class="btn-primary">Comenzar →</a>
+      <a href="#evaluacion" class="btn-ghost">Ir al Quiz</a>
+    </div>
+    <div class="scroll-hint">Desplázate para explorar</div>
+  </div>
+</section>
+
+<!-- ══ CONTEXTO ══ -->
+<section id="contexto">
+  <div class="container">
+    <div class="context-grid">
+      <div class="context-text fade-in">
+        <p class="section-tag">Contextualización</p>
+        <h2 class="section-title">¿Por qué importa clasificar los sistemas?</h2>
+        <p>Todo lo que nos rodea puede entenderse como un <strong>sistema</strong>: el cuerpo humano, una empresa, el clima, internet. La Teoría General de Sistemas (TGS), desarrollada por Ludwig von Bertalanffy en la década de 1950, propone una forma unificada de estudiar estos fenómenos.</p>
+        <p>Clasificar los sistemas nos permite entender su comportamiento, predecir sus respuestas al entorno y diseñar soluciones más efectivas en ingeniería, administración, ecología y ciencias sociales.</p>
+        <div class="highlight-box">
+          <p>"Un sistema es un conjunto de elementos en interacción dinámica, organizados en función de un objetivo." — Ludwig von Bertalanffy</p>
+        </div>
+      </div>
+      <div>
+        <div class="context-stat fade-in"><div class="num">19</div><p>Clasificaciones reconocidas por Boulding (1956)</p></div>
+        <br>
+        <div class="context-stat fade-in"><div class="num">+70</div><p>Años de la TGS como disciplina formal</p></div>
+        <br>
+        <div class="context-stat fade-in"><div class="num">∞</div><p>Sistemas que podemos identificar en nuestro entorno</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONCEPTOS ══ -->
+<section id="conceptos">
+  <div class="container">
+    <p class="section-tag">Marco Conceptual</p>
+    <h2 class="section-title">Conceptos fundamentales</h2>
+    <p class="section-desc">Antes de clasificar, es clave comprender los elementos que constituyen cualquier sistema.</p>
+    <div class="concept-grid">
+      <div class="concept-card fade-in">
+        <div class="concept-icon">🔵</div>
+        <h3>Sistema</h3>
+        <p>Conjunto de elementos interrelacionados que actúan como un todo para alcanzar un propósito común. Posee propiedades emergentes que sus partes aisladas no tienen.</p>
+      </div>
+      <div class="concept-card fade-in">
+        <div class="concept-icon">🔄</div>
+        <h3>Retroalimentación</h3>
+        <p>Mecanismo por el cual la salida de un sistema retorna como nueva entrada, permitiendo al sistema ajustarse, corregirse o amplificarse en respuesta al entorno.</p>
+      </div>
+      <div class="concept-card fade-in">
+        <div class="concept-icon">🌐</div>
+        <h3>Entorno o Ambiente</h3>
+        <p>Todo lo que rodea al sistema y puede influir en él sin formar parte de su estructura interna. Define el límite entre el sistema y su contexto.</p>
+      </div>
+      <div class="concept-card fade-in">
+        <div class="concept-icon">⚙️</div>
+        <h3>Subsistema</h3>
+        <p>Sistema dentro de otro sistema. Tiene sus propias entradas, procesos y salidas, pero su función está subordinada al sistema mayor al que pertenece.</p>
+      </div>
+      <div class="concept-card fade-in">
+        <div class="concept-icon">📊</div>
+        <h3>Emergencia</h3>
+        <p>Propiedad que surge de la interacción de los componentes del sistema y que no puede explicarse estudiando cada parte por separado (el todo es más que la suma).</p>
+      </div>
+      <div class="concept-card fade-in">
+        <div class="concept-icon">🔗</div>
+        <h3>Entropía</h3>
+        <p>Tendencia natural de los sistemas al desorden. Los sistemas abiertos pueden importar energía del entorno para reducir su entropía interna (negentropía).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CLASIFICACIÓN ══ -->
+<section id="clasificacion">
+  <div class="container">
+    <p class="section-tag">Clasificación General</p>
+    <h2 class="section-title">Tipos de sistemas según su naturaleza</h2>
+    <p class="section-desc">Los sistemas se pueden clasificar desde múltiples perspectivas. Selecciona una categoría para explorarla.</p>
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('interaccion')">Por Interacción</button>
+      <button class="tab" onclick="showTab('origen')">Por Origen</button>
+      <button class="tab" onclick="showTab('complejidad')">Por Complejidad</button>
+      <button class="tab" onclick="showTab('cambio')">Por Cambio</button>
+      <button class="tab" onclick="showTab('parametros')">Por Parámetros</button>
+    </div>
+
+    <div id="tab-interaccion" class="tab-content active">
+      <div class="class-grid">
+        <div class="class-item">
+          <span class="badge badge-green">Abierto</span>
+          <h4>Sistema Abierto</h4>
+          <p>Intercambia materia, energía e información con su entorno. Se adapta y evoluciona gracias a esta interacción continua.</p>
+          <p class="example">✦ Ej: Ser vivo, empresa, ecosistema</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-orange">Cerrado</span>
+          <h4>Sistema Cerrado</h4>
+          <p>No intercambia materia con el exterior, aunque puede intercambiar energía. En la práctica, es un modelo ideal o aproximado.</p>
+          <p class="example">✦ Ej: Reactor químico aislado, universo físico</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-purple">Aislado</span>
+          <h4>Sistema Aislado</h4>
+          <p>No intercambia nada con el entorno: ni materia ni energía. Es un concepto teórico fundamental en termodinámica.</p>
+          <p class="example">✦ Ej: Universo como totalidad (modelo teórico)</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-origen" class="tab-content">
+      <div class="class-grid">
+        <div class="class-item">
+          <span class="badge badge-green">Natural</span>
+          <h4>Sistema Natural</h4>
+          <p>Surge sin intervención humana directa, a través de procesos físicos, químicos o biológicos de la naturaleza.</p>
+          <p class="example">✦ Ej: Sistema solar, sistema fluvial, ecosistemas</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-orange">Artificial</span>
+          <h4>Sistema Artificial</h4>
+          <p>Diseñado y construido por el ser humano para cumplir un propósito específico. Puede simular sistemas naturales.</p>
+          <p class="example">✦ Ej: Computador, red eléctrica, base de datos</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-purple">Mixto</span>
+          <h4>Sistema Mixto</h4>
+          <p>Combina componentes naturales y artificiales interactuando en un mismo sistema funcional.</p>
+          <p class="example">✦ Ej: Ciudad, sistema agropecuario, cuerpo con prótesis</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-complejidad" class="tab-content">
+      <div class="class-grid">
+        <div class="class-item">
+          <span class="badge badge-green">Simple</span>
+          <h4>Sistema Simple</h4>
+          <p>Pocos componentes con relaciones directas y predecibles. Fácil de modelar y controlar.</p>
+          <p class="example">✦ Ej: Termostato, palanca, circuito básico</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-orange">Complicado</span>
+          <h4>Sistema Complicado</h4>
+          <p>Muchos componentes pero con relaciones comprensibles. Requiere expertise pero es predecible con análisis detallado.</p>
+          <p class="example">✦ Ej: Motor de avión, sistema bancario</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-purple">Complejo</span>
+          <h4>Sistema Complejo</h4>
+          <p>Componentes con interacciones no lineales cuyo comportamiento es difícil de predecir. Exhibe comportamiento emergente.</p>
+          <p class="example">✦ Ej: Cerebro humano, mercados financieros</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-cambio" class="tab-content">
+      <div class="class-grid">
+        <div class="class-item">
+          <span class="badge badge-green">Estático</span>
+          <h4>Sistema Estático</h4>
+          <p>Sus variables de estado no cambian con el tiempo. Permanece en equilibrio constante bajo condiciones normales.</p>
+          <p class="example">✦ Ej: Estructura arquitectónica, circuito DC en reposo</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-orange">Dinámico</span>
+          <h4>Sistema Dinámico</h4>
+          <p>Sus estados cambian en el tiempo en respuesta a entradas o a la dinámica interna del propio sistema.</p>
+          <p class="example">✦ Ej: Clima, economía, organismos vivos</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-purple">Adaptativo</span>
+          <h4>Sistema Adaptativo</h4>
+          <p>Modifica su estructura o comportamiento en respuesta a cambios en el entorno para mantener su función o sobrevivir.</p>
+          <p class="example">✦ Ej: Sistema inmune, empresa ágil, IA</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-parametros" class="tab-content">
+      <div class="class-grid">
+        <div class="class-item">
+          <span class="badge badge-green">Determinista</span>
+          <h4>Sistema Determinista</h4>
+          <p>Dado un estado inicial y las entradas, el estado futuro es completamente predecible. Sin componentes aleatorios.</p>
+          <p class="example">✦ Ej: Reloj mecánico, sistema físico newtoniano</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-orange">Probabilístico</span>
+          <h4>Sistema Probabilístico</h4>
+          <p>Tiene elementos aleatorios. Solo podemos predecir el comportamiento en términos de probabilidades.</p>
+          <p class="example">✦ Ej: Mercado de valores, sistema genético</p>
+        </div>
+        <div class="class-item">
+          <span class="badge badge-purple">Caótico</span>
+          <h4>Sistema Caótico</h4>
+          <p>Determinista pero extremadamente sensible a las condiciones iniciales. Impredecible a largo plazo (efecto mariposa).</p>
+          <p class="example">✦ Ej: Clima atmosférico, sistemas turbulentos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CARACTERÍSTICAS ══ -->
+<section id="caracteristicas">
+  <div class="container">
+    <p class="section-tag">Propiedades Fundamentales</p>
+    <h2 class="section-title">Características de los sistemas</h2>
+    <p class="section-desc">Todo sistema, independientemente de su tipo, comparte un conjunto de propiedades que definen su identidad y comportamiento.</p>
+    <div class="char-list fade-in">
+      <div class="char-item">
+        <div class="char-dot"></div>
+        <div>
+          <h4>Totalidad (Holismo)</h4>
+          <p>El sistema funciona como un todo integrado. Las propiedades emergentes no pueden deducirse solo analizando las partes. "El todo es más que la suma de sus partes."</p>
+        </div>
+      </div>
+      <div class="char-item">
+        <div class="char-dot" style="background:var(--accent2)"></div>
+        <div>
+          <h4>Entropía y Negentropía</h4>
+          <p>Los sistemas tienden al desorden (entropía). Los sistemas abiertos pueden importar energía del entorno para mantener o aumentar su organización (negentropía).</p>
+        </div>
+      </div>
+      <div class="char-item">
+        <div class="char-dot" style="background:var(--accent3)"></div>
+        <div>
+          <h4>Homeostasis</h4>
+          <p>Capacidad del sistema para mantener su equilibrio interno frente a perturbaciones externas mediante mecanismos de retroalimentación negativa.</p>
+        </div>
+      </div>
+      <div class="char-item">
+        <div class="char-dot"></div>
+        <div>
+          <h4>Equifinalidad</h4>
+          <p>Un sistema puede alcanzar el mismo estado final partiendo de condiciones iniciales distintas y por caminos diferentes. Propio de sistemas abiertos.</p>
+        </div>
+      </div>
+      <div class="char-item">
+        <div class="char-dot" style="background:var(--accent2)"></div>
+        <div>
+          <h4>Sinergia</h4>
+          <p>La cooperación entre componentes genera resultados superiores a los que obtendrían actuando de manera independiente. Base del trabajo en equipo y la organización.</p>
+        </div>
+      </div>
+      <div class="char-item">
+        <div class="char-dot" style="background:var(--accent3)"></div>
+        <div>
+          <h4>Recursividad</h4>
+          <p>Un sistema contiene subsistemas con las mismas propiedades que el sistema mayor, y a su vez forma parte de un supersistema, creando niveles jerárquicos.</p>
+        </div>
+      </div>
+      <div class="char-item">
+        <div class="char-dot"></div>
+        <div>
+          <h4>Permeabilidad</h4>
+          <p>Grado en que los límites del sistema permiten el intercambio con el entorno. Los sistemas abiertos tienen alta permeabilidad; los cerrados, muy baja.</p>
+        </div>
+      </div>
+      <div class="char-item">
+        <div class="char-dot" style="background:var(--accent2)"></div>
+        <div>
+          <h4>Adaptabilidad</h4>
+          <p>Capacidad de modificar la estructura o el comportamiento en respuesta a cambios del entorno para mantener la funcionalidad o sobrevivir como sistema.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="char-visual fade-in">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1.5rem">Modelo entrada–proceso–salida con retroalimentación</h3>
+      <div class="sys-diagram">
+        <div class="sys-box entrada"><span>📥</span><span>ENTRADA</span><small>Recursos, datos, energía</small></div>
+        <div class="arrow">→</div>
+        <div class="sys-box proceso"><span>⚙️</span><span>PROCESO</span><small>Transformación interna</small></div>
+        <div class="arrow">→</div>
+        <div class="sys-box salida"><span>📤</span><span>SALIDA</span><small>Producto, servicio, resultado</small></div>
+      </div>
+      <div class="feedback-arc">↶ Retroalimentación: la salida regresa como nueva entrada para regular el sistema ↷</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EJEMPLOS ══ -->
+<section id="ejemplos">
+  <div class="container">
+    <p class="section-tag">Casos Reales</p>
+    <h2 class="section-title">Ejemplos aplicados</h2>
+    <p class="section-desc">Veamos cómo identificar el tipo y las características de sistemas en contextos cotidianos.</p>
+    <div class="example-grid">
+      <div class="example-card fade-in">
+        <div class="ex-header green">🌿</div>
+        <div class="ex-body">
+          <h4>Ecosistema Amazónico</h4>
+          <p>Sistema natural, abierto y complejo. Intercambia constantemente materia y energía con el entorno. Exhibe homeostasis (ciclo del agua, CO₂), emergencia (biodiversidad) y alta adaptabilidad.</p>
+          <div class="ex-tags">
+            <span class="ex-tag">Natural</span>
+            <span class="ex-tag">Abierto</span>
+            <span class="ex-tag">Complejo</span>
+            <span class="ex-tag">Dinámico</span>
+          </div>
+        </div>
+      </div>
+      <div class="example-card fade-in">
+        <div class="ex-header orange">🏭</div>
+        <div class="ex-body">
+          <h4>Empresa Manufacturera</h4>
+          <p>Sistema artificial, abierto y adaptativo. Recibe insumos del mercado (entradas), los transforma (proceso) y genera productos (salidas). Usa retroalimentación para mejorar calidad.</p>
+          <div class="ex-tags">
+            <span class="ex-tag">Artificial</span>
+            <span class="ex-tag">Abierto</span>
+            <span class="ex-tag">Adaptativo</span>
+            <span class="ex-tag">Dinámico</span>
+          </div>
+        </div>
+      </div>
+      <div class="example-card fade-in">
+        <div class="ex-header purple">💻</div>
+        <div class="ex-body">
+          <h4>Sistema Operativo</h4>
+          <p>Sistema artificial, determinista y complejo. Gestiona recursos de hardware con reglas precisas. Tiene subsistemas (gestión de memoria, procesos, E/S) que interactúan sinérgicamente.</p>
+          <div class="ex-tags">
+            <span class="ex-tag">Artificial</span>
+            <span class="ex-tag">Determinista</span>
+            <span class="ex-tag">Complicado</span>
+            <span class="ex-tag">Dinámico</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EJERCICIOS ══ -->
+<section id="ejercicios">
+  <div class="container">
+    <p class="section-tag">Ejercicios</p>
+    <h2 class="section-title">Pon a prueba lo aprendido</h2>
+    <p class="section-desc">Realiza los siguientes ejercicios con retroalimentación inmediata.</p>
+    <div class="exercise-wrap">
+
+      <!-- Ejercicio 1 -->
+      <div class="exercise-card fade-in">
+        <h3>Ejercicio 1 · Clasifica el sistema</h3>
+        <p style="color:var(--muted);font-size:.875rem;margin-bottom:1.2rem">Arrastra el tipo correcto a cada sistema descrito:</p>
+        <div class="classify-item">
+          <span style="font-size:.85rem">🌊 El ciclo hidrológico de la Tierra</span>
+          <select id="sel1">
+            <option value="">Seleccionar…</option>
+            <option value="a">Abierto / Natural</option>
+            <option value="b">Cerrado / Artificial</option>
+            <option value="c">Aislado / Natural</option>
+          </select>
+        </div>
+        <div class="classify-item">
+          <span style="font-size:.85rem">🤖 Un robot industrial programado</span>
+          <select id="sel2">
+            <option value="">Seleccionar…</option>
+            <option value="a">Determinista / Artificial</option>
+            <option value="b">Probabilístico / Natural</option>
+            <option value="c">Caótico / Mixto</option>
+          </select>
+        </div>
+        <div class="classify-item">
+          <span style="font-size:.85rem">📈 El mercado de criptomonedas</span>
+          <select id="sel3">
+            <option value="">Seleccionar…</option>
+            <option value="a">Simple / Estático</option>
+            <option value="b">Complejo / Probabilístico</option>
+            <option value="c">Simple / Determinista</option>
+          </select>
+        </div>
+        <button class="ex-btn" onclick="checkEx1()">Verificar respuestas</button>
+        <div id="fb1" class="ex-feedback"></div>
+      </div>
+
+      <!-- Ejercicio 2 -->
+      <div class="exercise-card fade-in">
+        <h3>Ejercicio 2 · Identifica la característica</h3>
+        <p style="color:var(--muted);font-size:.875rem;margin-bottom:1.2rem">Lee cada descripción y selecciona la característica sistémica correspondiente:</p>
+        <div class="classify-item">
+          <span style="font-size:.85rem">El cuerpo sube su temperatura para combatir una infección</span>
+          <select id="sel4">
+            <option value="">…</option>
+            <option value="a">Homeostasis</option>
+            <option value="b">Entropía</option>
+            <option value="c">Recursividad</option>
+          </select>
+        </div>
+        <div class="classify-item">
+          <span style="font-size:.85rem">Una célula contiene organelos que también son "sistemas"</span>
+          <select id="sel5">
+            <option value="">…</option>
+            <option value="a">Sinergia</option>
+            <option value="b">Recursividad</option>
+            <option value="c">Equifinalidad</option>
+          </select>
+        </div>
+        <div class="classify-item">
+          <span style="font-size:.85rem">Dos rutas distintas llevan al mismo destino final</span>
+          <select id="sel6">
+            <option value="">…</option>
+            <option value="a">Permeabilidad</option>
+            <option value="b">Entropía</option>
+            <option value="c">Equifinalidad</option>
+          </select>
+        </div>
+        <button class="ex-btn" onclick="checkEx2()">Verificar respuestas</button>
+        <div id="fb2" class="ex-feedback"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ JUEGOS ══ -->
+<section id="juegos">
+  <div class="container">
+    <p class="section-tag">Juegos Interactivos</p>
+    <h2 class="section-title">Aprende jugando</h2>
+    <p class="section-desc">Tres actividades lúdicas para reforzar los conceptos de la unidad.</p>
+    <div class="games-grid">
+
+      <!-- JUEGO 1 – DRAG & DROP -->
+      <div class="drag-game fade-in">
+        <h3>🎯 Juego 1 · Ordenar el sistema</h3>
+        <p>Arrastra los elementos a la categoría correcta del modelo sistémico.</p>
+        <p style="font-size:.78rem;color:var(--accent);margin-bottom:1rem">Arrastra los chips a las cajas de abajo ↓</p>
+        <div class="drag-chips" id="dragChips">
+          <span class="drag-chip" draggable="true" data-cat="entrada">Materia prima</span>
+          <span class="drag-chip" draggable="true" data-cat="proceso">Manufactura</span>
+          <span class="drag-chip" draggable="true" data-cat="salida">Producto final</span>
+          <span class="drag-chip" draggable="true" data-cat="entrada">Energía eléctrica</span>
+          <span class="drag-chip" draggable="true" data-cat="proceso">Control de calidad</span>
+          <span class="drag-chip" draggable="true" data-cat="salida">Residuos</span>
+        </div>
+        <div class="drop-zone" id="dz-entrada" data-cat="entrada">
+          <h4>📥 ENTRADA</h4>
+        </div>
+        <div class="drop-zone" id="dz-proceso" data-cat="proceso">
+          <h4>⚙️ PROCESO</h4>
+        </div>
+        <div class="drop-zone" id="dz-salida" data-cat="salida">
+          <h4>📤 SALIDA</h4>
+        </div>
+        <button class="ex-btn" onclick="checkDrag()">Verificar</button>
+        <button class="ex-btn" style="background:var(--surface2);color:var(--text);margin-left:.5rem" onclick="resetDrag()">Reiniciar</button>
+        <div id="dragResult" class="drag-result"></div>
+      </div>
+
+      <!-- JUEGO 2 – MEMORY -->
+      <div class="memory-game fade-in">
+        <h3>🧠 Juego 2 · Memory de conceptos</h3>
+        <p>Encuentra los pares: concepto ↔ definición. Haz clic para voltear las cartas.</p>
+        <div class="mem-status" id="memStatus">Pares encontrados: 0 / 4 · Intentos: 0</div>
+        <div class="memory-grid" id="memGrid"></div>
+        <button id="memRestart" onclick="initMemory()">↺ Reiniciar</button>
+      </div>
+
+      <!-- JUEGO 3 – TRUE/FALSE -->
+      <div class="quiz-mini fade-in">
+        <h3>⚡ Juego 3 · Verdadero o Falso</h3>
+        <p>Responde rápidamente si cada afirmación es verdadera o falsa. Tienes 10 preguntas.</p>
+        <div id="tfGame">
+          <div id="tfProgress" style="font-size:.8rem;color:var(--muted);margin-bottom:1rem">Pregunta 1 de 10</div>
+          <div id="tfQuestion" style="font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:1.5rem;min-height:60px"></div>
+          <div style="display:flex;gap:1rem">
+            <button class="ex-btn" style="flex:1" onclick="tfAnswer(true)">✓ Verdadero</button>
+            <button class="ex-btn" style="flex:1;background:var(--accent2)" onclick="tfAnswer(false)">✗ Falso</button>
+          </div>
+          <div id="tfFeedback" style="margin-top:.75rem;font-size:.85rem;min-height:24px"></div>
+        </div>
+        <div id="tfResult" style="display:none;text-align:center;padding:1.5rem 0">
+          <div class="result-score" id="tfScore"></div>
+          <p class="result-msg" id="tfMsg"></p>
+          <button class="ex-btn" style="margin-top:1rem" onclick="initTF()">Jugar de nuevo</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ VIDEOS ══ -->
+<section id="videos">
+  <div class="container">
+    <p class="section-tag">Recursos Audiovisuales</p>
+    <h2 class="section-title">Videos de apoyo</h2>
+    <p class="section-desc">Material audiovisual curado para profundizar en la Teoría General de Sistemas.</p>
+    <div class="videos-grid">
+      <div class="video-card fade-in">
+        <a class="video-thumb yt-link" href="https://www.youtube.com/watch?v=7TUTtyLsyik" target="_blank" data-id="7TUTtyLsyik">
+          <img src="https://img.youtube.com/vi/7TUTtyLsyik/hqdefault.jpg" alt="¿Qué es la Teoría General de Sistemas?">
+          <div class="yt-play"><svg viewBox="0 0 68 48" width="60"><path d="M66.5 7.6C65.7 4.7 63.4 2.4 60.5 1.6 55.2 0 34 0 34 0S12.8 0 7.5 1.6C4.6 2.4 2.3 4.7 1.5 7.6 0 12.9 0 24 0 24s0 11.1 1.5 16.4c.8 2.9 3.1 5.2 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.6c2.9-.8 5.2-3.1 6-6C68 35.1 68 24 68 24s0-11.1-1.5-16.4z" fill="#ff0000"/><path d="M27 34l18-10-18-10v20z" fill="#fff"/></svg></div>
+        </a>
+        <div class="video-info">
+          <h4>¿Qué es la Teoría General de Sistemas?</h4>
+          <p>Concepto fundamental de la TGS, enfoque integrador de Bertalanffy, características y resumen. (2025)</p>
+        </div>
+      </div>
+      <div class="video-card fade-in">
+        <a class="video-thumb yt-link" href="https://www.youtube.com/watch?v=RWFWM0DJI3w" target="_blank" data-id="RWFWM0DJI3w">
+          <img src="https://img.youtube.com/vi/RWFWM0DJI3w/hqdefault.jpg" alt="¿Qué Tipos de Sistemas Existen?">
+          <div class="yt-play"><svg viewBox="0 0 68 48" width="60"><path d="M66.5 7.6C65.7 4.7 63.4 2.4 60.5 1.6 55.2 0 34 0 34 0S12.8 0 7.5 1.6C4.6 2.4 2.3 4.7 1.5 7.6 0 12.9 0 24 0 24s0 11.1 1.5 16.4c.8 2.9 3.1 5.2 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.6c2.9-.8 5.2-3.1 6-6C68 35.1 68 24 68 24s0-11.1-1.5-16.4z" fill="#ff0000"/><path d="M27 34l18-10-18-10v20z" fill="#fff"/></svg></div>
+        </a>
+        <div class="video-info">
+          <h4>¿Qué Tipos de Sistemas Existen?</h4>
+          <p>Taxonomía sistémica explicada fácil: abiertos, cerrados, simples, complejos, vivos y técnicos. (2025)</p>
+        </div>
+      </div>
+      <div class="video-card fade-in">
+        <a class="video-thumb yt-link" href="https://www.youtube.com/watch?v=MEb7dy2oO9Y" target="_blank" data-id="MEb7dy2oO9Y">
+          <img src="https://img.youtube.com/vi/MEb7dy2oO9Y/hqdefault.jpg" alt="TGS — Sistemas Abiertos y Cerrados">
+          <div class="yt-play"><svg viewBox="0 0 68 48" width="60"><path d="M66.5 7.6C65.7 4.7 63.4 2.4 60.5 1.6 55.2 0 34 0 34 0S12.8 0 7.5 1.6C4.6 2.4 2.3 4.7 1.5 7.6 0 12.9 0 24 0 24s0 11.1 1.5 16.4c.8 2.9 3.1 5.2 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.6c2.9-.8 5.2-3.1 6-6C68 35.1 68 24 68 24s0-11.1-1.5-16.4z" fill="#ff0000"/><path d="M27 34l18-10-18-10v20z" fill="#fff"/></svg></div>
+        </a>
+        <div class="video-info">
+          <h4>TGS — Sistemas Abiertos y Cerrados</h4>
+          <p>Análisis de todos los elementos de la TGS y las características de los sistemas abiertos y cerrados.</p>
+        </div>
+      </div>
+      <div class="video-card fade-in">
+        <a class="video-thumb yt-link" href="https://www.youtube.com/watch?v=tAPOnUCIa3s" target="_blank" data-id="tAPOnUCIa3s">
+          <img src="https://img.youtube.com/vi/tAPOnUCIa3s/hqdefault.jpg" alt="Teoría de Sistemas — Características y Ejemplos">
+          <div class="yt-play"><svg viewBox="0 0 68 48" width="60"><path d="M66.5 7.6C65.7 4.7 63.4 2.4 60.5 1.6 55.2 0 34 0 34 0S12.8 0 7.5 1.6C4.6 2.4 2.3 4.7 1.5 7.6 0 12.9 0 24 0 24s0 11.1 1.5 16.4c.8 2.9 3.1 5.2 6 6C12.8 48 34 48 34 48s21.2 0 26.5-1.6c2.9-.8 5.2-3.1 6-6C68 35.1 68 24 68 24s0-11.1-1.5-16.4z" fill="#ff0000"/><path d="M27 34l18-10-18-10v20z" fill="#fff"/></svg></div>
+        </a>
+        <div class="video-info">
+          <h4>Teoría de Sistemas — Características y Ejemplos</h4>
+          <p>Qué es la teoría de sistemas, sus características, autores principales, aplicaciones y ejemplos reales.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EVALUACIÓN ══ -->
+<section id="evaluacion">
+  <div class="container">
+    <p class="section-tag">Evaluación Final</p>
+    <h2 class="section-title">Quiz interactivo</h2>
+    <p class="section-desc">Responde las 8 preguntas y obtén tu puntaje automático al finalizar.</p>
+    <div class="quiz-wrap">
+
+      <div class="q-block" data-q="1" data-ans="b">
+        <p class="q-num">Pregunta 1 de 8</p>
+        <p class="q-text">¿Cuál de las siguientes afirmaciones describe mejor un sistema abierto?</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="q1" value="a"> No intercambia nada con su entorno</label>
+          <label class="q-opt"><input type="radio" name="q1" value="b"> Intercambia materia, energía e información con su entorno</label>
+          <label class="q-opt"><input type="radio" name="q1" value="c"> Solo intercambia energía, pero no materia</label>
+          <label class="q-opt"><input type="radio" name="q1" value="d"> Es exclusivamente de origen artificial</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="2" data-ans="c">
+        <p class="q-num">Pregunta 2 de 8</p>
+        <p class="q-text">La homeostasis es la propiedad que permite al sistema:</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="q2" value="a"> Aumentar su complejidad indefinidamente</label>
+          <label class="q-opt"><input type="radio" name="q2" value="b"> Descomponerse en subsistemas independientes</label>
+          <label class="q-opt"><input type="radio" name="q2" value="c"> Mantener su equilibrio interno frente a perturbaciones externas</label>
+          <label class="q-opt"><input type="radio" name="q2" value="d"> Generar entropía de forma controlada</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="3" data-ans="a">
+        <p class="q-num">Pregunta 3 de 8</p>
+        <p class="q-text">Un sistema determinista se caracteriza porque:</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="q3" value="a"> Dado un estado inicial, el estado futuro es completamente predecible</label>
+          <label class="q-opt"><input type="radio" name="q3" value="b"> Sus componentes actúan de forma aleatoria e impredecible</label>
+          <label class="q-opt"><input type="radio" name="q3" value="c"> No tiene relación con el entorno</label>
+          <label class="q-opt"><input type="radio" name="q3" value="d"> Solo puede aplicarse a sistemas naturales</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="4" data-ans="d">
+        <p class="q-num">Pregunta 4 de 8</p>
+        <p class="q-text">La equifinalidad es la propiedad que establece que:</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="q4" value="a"> El todo es igual a la suma de sus partes</label>
+          <label class="q-opt"><input type="radio" name="q4" value="b"> Un sistema cerrado alcanza siempre el mismo estado final</label>
+          <label class="q-opt"><input type="radio" name="q4" value="c"> Los sistemas solo pueden evolucionar en una dirección</label>
+          <label class="q-opt"><input type="radio" name="q4" value="d"> Un mismo estado final puede alcanzarse desde distintas condiciones iniciales</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="5" data-ans="b">
+        <p class="q-num">Pregunta 5 de 8</p>
+        <p class="q-text">¿Cuál es un ejemplo de sistema mixto?</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="q5" value="a"> El sistema solar</label>
+          <label class="q-opt"><input type="radio" name="q5" value="b"> Una ciudad con su infraestructura y ecosistemas urbanos</label>
+          <label class="q-opt"><input type="radio" name="q5" value="c"> Un circuito eléctrico simple</label>
+          <label class="q-opt"><input type="radio" name="q5" value="d"> El universo como totalidad</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="6" data-ans="c">
+        <p class="q-num">Pregunta 6 de 8</p>
+        <p class="q-text">La sinergia en los sistemas implica que:</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="q6" value="a"> Las partes funcionan mejor de forma aislada</label>
+          <label class="q-opt"><input type="radio" name="q6" value="b"> El sistema pierde energía al interactuar con el entorno</label>
+          <label class="q-opt"><input type="radio" name="q6" value="c"> La cooperación entre componentes genera resultados superiores al trabajo individual</label>
+          <label class="q-opt"><input type="radio" name="q6" value="d"> El sistema no puede ser dividido en subsistemas</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="7" data-ans="a">
+        <p class="q-num">Pregunta 7 de 8</p>
+        <p class="q-text">Un sistema caótico se diferencia de uno probabilístico en que el caótico es:</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="q7" value="a"> Determinista pero extremadamente sensible a condiciones iniciales</label>
+          <label class="q-opt"><input type="radio" name="q7" value="b"> Completamente aleatorio sin leyes subyacentes</label>
+          <label class="q-opt"><input type="radio" name="q7" value="c"> Un sistema aislado sin retroalimentación</label>
+          <label class="q-opt"><input type="radio" name="q7" value="d"> Propio solo de sistemas artificiales</label>
+        </div>
+      </div>
+
+      <div class="q-block" data-q="8" data-ans="d">
+        <p class="q-num">Pregunta 8 de 8</p>
+        <p class="q-text">La recursividad sistémica se refiere a que:</p>
+        <div class="q-opts">
+          <label class="q-opt"><input type="radio" name="q8" value="a"> Un sistema repite siempre el mismo proceso</label>
+          <label class="q-opt"><input type="radio" name="q8" value="b"> Las entradas y salidas son idénticas</label>
+          <label class="q-opt"><input type="radio" name="q8" value="c"> El sistema no puede modificarse una vez creado</label>
+          <label class="q-opt"><input type="radio" name="q8" value="d"> Un sistema contiene subsistemas con las mismas propiedades y a su vez es parte de un supersistema</label>
+        </div>
+      </div>
+
+      <button class="quiz-submit" onclick="submitQuiz()">Obtener resultado →</button>
+
+      <div class="quiz-result" id="quizResult">
+        <div class="result-score" id="quizScore"></div>
+        <p class="result-msg" id="quizMsg"></p>
+        <button class="ex-btn" style="margin-top:1.5rem" onclick="resetQuiz()">Intentar de nuevo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CRÉDITOS ══ -->
+<section id="creditos">
+  <div class="container">
+    <div class="cred-grid">
+      <div>
+        <div class="cred-logo">OVA · TGS</div>
+        <p class="cred-desc">Objeto Virtual de Aprendizaje desarrollado para la asignatura <strong>Teoría General de Sistemas</strong> de la Universidad Simón Bolívar, sede Cúcuta.<br><br>Proyecto N° 2 · Tema: Clasificación general y características de los sistemas.</p>
+        <br>
+        <p class="cred-desc"><strong>Autor:</strong> ALVARADO PEÑALOZA, EDER SAHID<br><strong>Institución:</strong> Universidad Simón Bolívar — Sede Cúcuta<br><strong>Asignatura:</strong> Teoría General de Sistemas (TGS)<br><strong>Herramientas:</strong> HTML5, CSS3, JavaScript, Claude AI</p>
+      </div>
+      <div>
+        <div class="cred-col">
+          <h5>Referencias bibliográficas</h5>
+          <div class="ref-item">
+            <strong>Bertalanffy, L. von (1976)</strong>
+            Teoría General de los Sistemas. FCE, México. 2ª edición.
+          </div>
+          <div class="ref-item">
+            <strong>Boulding, K. E. (1956)</strong>
+            General Systems Theory: The Skeleton of Science. Management Science, 2(3), 197–208.
+          </div>
+          <div class="ref-item">
+            <strong>Chiavenato, I. (2006)</strong>
+            Introducción a la Teoría General de la Administración. McGraw-Hill, 7ª ed.
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cred-col">
+          <h5>&nbsp;</h5>
+          <div class="ref-item">
+            <strong>Checkland, P. (1981)</strong>
+            Systems Thinking, Systems Practice. Wiley & Sons, London.
+          </div>
+          <div class="ref-item">
+            <strong>Senge, P. (1990)</strong>
+            La Quinta Disciplina: El arte y la práctica de la organización abierta al aprendizaje. Granica.
+          </div>
+          <div class="ref-item">
+            <strong>Johansen, O. (2004)</strong>
+            Introducción a la Teoría General de Sistemas. Limusa, México.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 · OVA Clasificación de Sistemas · Teoría General de Sistemas · Universidad Simón Bolívar
+    </div>
+  </div>
+</section>
+
+<!-- ══ JAVASCRIPT ══ -->
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const p=document.getElementById('progress');
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  p.style.width=(window.scrollY/h*100)+'%';
+});
+
+// Fade-in observer
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Tabs
+function showTab(id){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Ejercicio 1
+function checkEx1(){
+  const r=[document.getElementById('sel1').value,document.getElementById('sel2').value,document.getElementById('sel3').value];
+  const ans=['a','a','b'];
+  const fb=document.getElementById('fb1');
+  fb.style.display='block';
+  if(r.every((v,i)=>v===ans[i])){
+    fb.className='ex-feedback correct';
+    fb.textContent='✓ ¡Perfecto! Ciclo hidrológico=Abierto/Natural; Robot=Determinista/Artificial; Cripto=Complejo/Probabilístico.';
+  } else {
+    fb.className='ex-feedback incorrect';
+    fb.textContent='✗ Revisa tus respuestas. Pistas: el ciclo del agua interactúa con la atmósfera (abierto/natural); el robot sigue reglas fijas (determinista); los mercados tienen aleatoriedad (complejo/probabilístico).';
+  }
+}
+
+// Ejercicio 2
+function checkEx2(){
+  const r=[document.getElementById('sel4').value,document.getElementById('sel5').value,document.getElementById('sel6').value];
+  const ans=['a','b','c'];
+  const fb=document.getElementById('fb2');
+  fb.style.display='block';
+  if(r.every((v,i)=>v===ans[i])){
+    fb.className='ex-feedback correct';
+    fb.textContent='✓ ¡Excelente! Fiebre=Homeostasis; Organelos=Recursividad; Dos rutas un destino=Equifinalidad.';
+  } else {
+    fb.className='ex-feedback incorrect';
+    fb.textContent='✗ Casi. Recuerda: homeostasis=equilibrio interno; recursividad=sistemas dentro de sistemas; equifinalidad=distintos caminos mismo fin.';
+  }
+}
+
+// ── DRAG & DROP ──
+let draggedChip=null;
+function initDrag(){
+  document.querySelectorAll('.drag-chip').forEach(chip=>{
+    chip.addEventListener('dragstart',e=>{draggedChip=chip;chip.classList.add('dragging');});
+    chip.addEventListener('dragend',()=>chip.classList.remove('dragging'));
+  });
+  document.querySelectorAll('.drop-zone').forEach(zone=>{
+    zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('over');});
+    zone.addEventListener('dragleave',()=>zone.classList.remove('over'));
+    zone.addEventListener('drop',e=>{
+      e.preventDefault();zone.classList.remove('over');
+      if(draggedChip){zone.appendChild(draggedChip);draggedChip=null;}
+    });
+  });
+}
+initDrag();
+function checkDrag(){
+  let ok=true;
+  document.querySelectorAll('.drop-zone').forEach(zone=>{
+    const cat=zone.dataset.cat;
+    zone.querySelectorAll('.drag-chip').forEach(chip=>{if(chip.dataset.cat!==cat)ok=false;});
+  });
+  const r=document.getElementById('dragResult');
+  r.classList.add('show');
+  if(ok){r.className='drag-result show ok';r.textContent='✓ ¡Correcto! Todos los elementos están en su categoría correcta.';}
+  else{r.className='drag-result show err';r.textContent='✗ Hay algunos errores. Recuerda: Entrada=recursos que ingresan; Proceso=transformación interna; Salida=resultados.';}
+}
+function resetDrag(){
+  const chips=document.getElementById('dragChips');
+  document.querySelectorAll('.drag-chip').forEach(c=>chips.appendChild(c));
+  document.getElementById('dragResult').classList.remove('show');
+}
+
+// ── MEMORY ──
+const memPairs=[
+  {a:'Homeostasis',b:'Equilibrio interno del sistema'},
+  {a:'Entropía',b:'Tendencia al desorden'},
+  {a:'Sinergia',b:'El todo > suma de partes'},
+  {a:'Equifinalidad',b:'Mismo fin, distintos caminos'},
+];
+let memFlipped=[],memMatched=0,memAttempts=0,memLock=false;
+function initMemory(){
+  memFlipped=[];memMatched=0;memAttempts=0;memLock=false;
+  updateMemStatus();
+  const grid=document.getElementById('memGrid');
+  grid.innerHTML='';
+  const cards=[...memPairs.map((p,i)=>({id:i,type:'a',text:p.a})),...memPairs.map((p,i)=>({id:i,type:'b',text:p.b}))];
+  cards.sort(()=>Math.random()-.5);
+  cards.forEach((c,idx)=>{
+    const el=document.createElement('div');
+    el.className='mem-card';
+    el.dataset.id=c.id;el.dataset.type=c.type;el.dataset.idx=idx;
+    el.innerHTML=`<div class="mem-front">❓</div><div class="mem-back">${c.text}</div>`;
+    el.addEventListener('click',()=>flipMem(el));
+    grid.appendChild(el);
+  });
+}
+function flipMem(el){
+  if(memLock||el.classList.contains('flipped')||el.classList.contains('matched'))return;
+  el.classList.add('flipped');
+  memFlipped.push(el);
+  if(memFlipped.length===2){
+    memAttempts++;memLock=true;
+    const [a,b]=memFlipped;
+    if(a.dataset.id===b.dataset.id&&a.dataset.type!==b.dataset.type){
+      a.classList.add('matched');b.classList.add('matched');
+      memMatched++;memFlipped=[];memLock=false;
+      updateMemStatus();
+      if(memMatched===memPairs.length)setTimeout(()=>alert('🎉 ¡Completaste el Memory!'),200);
+    } else {
+      setTimeout(()=>{a.classList.remove('flipped');b.classList.remove('flipped');memFlipped=[];memLock=false;updateMemStatus();},900);
+    }
+  }
+}
+function updateMemStatus(){
+  document.getElementById('memStatus').textContent=`Pares encontrados: ${memMatched} / ${memPairs.length} · Intentos: ${memAttempts}`;
+}
+initMemory();
+
+// ── TRUE/FALSE ──
+const tfQs=[
+  {q:'Un sistema abierto intercambia materia y energía con su entorno.',ans:true},
+  {q:'Un sistema cerrado es exactamente lo mismo que un sistema aislado.',ans:false},
+  {q:'La entropía es la tendencia natural de los sistemas hacia el desorden.',ans:true},
+  {q:'La homeostasis permite al sistema mantener su equilibrio interno.',ans:true},
+  {q:'Los sistemas deterministas son completamente impredecibles.',ans:false},
+  {q:'La equifinalidad significa que distintos caminos pueden llevar al mismo estado final.',ans:true},
+  {q:'La sinergia implica que el todo es MENOR que la suma de sus partes.',ans:false},
+  {q:'Un sistema complejo exhibe comportamiento emergente difícil de predecir.',ans:true},
+  {q:'La recursividad sistémica implica que un sistema contiene subsistemas con las mismas propiedades.',ans:true},
+  {q:'Los sistemas artificiales no pueden ser abiertos.',ans:false},
+];
+let tfIdx=0,tfScore=0;
+function initTF(){
+  tfIdx=0;tfScore=0;
+  document.getElementById('tfGame').style.display='block';
+  document.getElementById('tfResult').style.display='none';
+  showTF();
+}
+function showTF(){
+  if(tfIdx>=tfQs.length){
+    document.getElementById('tfGame').style.display='none';
+    const res=document.getElementById('tfResult');
+    res.style.display='block';
+    document.getElementById('tfScore').textContent=tfScore+'/'+tfQs.length;
+    document.getElementById('tfMsg').textContent=tfScore>=8?'🏆 ¡Excelente dominio del tema!':tfScore>=5?'👍 Buen trabajo, repasa algunos conceptos.':'📚 Te recomendamos revisar el material nuevamente.';
+    return;
+  }
+  document.getElementById('tfProgress').textContent=`Pregunta ${tfIdx+1} de ${tfQs.length}`;
+  document.getElementById('tfQuestion').textContent=tfQs[tfIdx].q;
+  document.getElementById('tfFeedback').textContent='';
+}
+function tfAnswer(val){
+  const correct=tfQs[tfIdx].ans===val;
+  const fb=document.getElementById('tfFeedback');
+  if(correct){tfScore++;fb.style.color='var(--accent)';fb.textContent='✓ ¡Correcto!';}
+  else{fb.style.color='var(--accent2)';fb.textContent='✗ Incorrecto. La respuesta era '+(tfQs[tfIdx].ans?'Verdadero':'Falso')+'.';}
+  tfIdx++;
+  setTimeout(showTF,900);
+}
+initTF();
+
+// ── QUIZ FINAL ──
+function submitQuiz(){
+  const blocks=document.querySelectorAll('.q-block');
+  let score=0,answered=true;
+  blocks.forEach(b=>{
+    const name='q'+b.dataset.q;
+    const sel=b.querySelector('input[name="'+name+'"]:checked');
+    if(!sel){answered=false;return;}
+    const correct=sel.value===b.dataset.ans;
+    b.querySelectorAll('.q-opt').forEach(o=>{
+      const v=o.querySelector('input').value;
+      if(v===b.dataset.ans)o.classList.add('correct');
+      else if(v===sel.value&&!correct)o.classList.add('wrong');
+    });
+    if(correct)score++;
+  });
+  if(!answered){alert('Por favor responde todas las preguntas.');return;}
+  const pct=Math.round(score/blocks.length*100);
+  const res=document.getElementById('quizResult');
+  res.classList.add('show');
+  document.getElementById('quizScore').textContent=score+'/'+blocks.length+' — '+pct+'%';
+  document.getElementById('quizMsg').textContent=pct>=87?'🏆 ¡Sobresaliente! Dominas la clasificación de sistemas.':pct>=62?'👍 Bien. Repasa los conceptos donde cometiste errores.':'📚 Te recomendamos revisar la OVA nuevamente antes de la evaluación.';
+  res.scrollIntoView({behavior:'smooth'});
+}
+function resetQuiz(){
+  document.querySelectorAll('.q-opt').forEach(o=>{o.classList.remove('correct','wrong');o.querySelector('input').checked=false;});
+  document.getElementById('quizResult').classList.remove('show');
+  document.querySelectorAll('.q-block')[0].scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
